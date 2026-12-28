@@ -1,0 +1,27 @@
+# React
+node_modules/
+dist/
+build/
+.vite/
+
+# Spring Boot
+target/
+*.class
+*.log
+
+# Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-dev.properties

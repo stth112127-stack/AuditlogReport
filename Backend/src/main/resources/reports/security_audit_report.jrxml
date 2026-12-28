@@ -1,0 +1,177 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="security_audit_report" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="60b864c6-d11a-410b-ba81-7c1b3c91ae46">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="RoleBasePortalDB"/>
+	<style name="HeaderStyle" mode="Opaque" forecolor="#FFFFFF" backcolor="#142D49" vTextAlign="Middle" fontName="SansSerif" fontSize="10.0" bold="true"/>
+	<style name="DetailStyle" mode="Opaque" forecolor="#334155" backcolor="#FFFFFF" vTextAlign="Middle" fontName="SansSerif" fontSize="10.0">
+		<conditionalStyle backcolor="#F1F5F9">
+			<conditionExpression><![CDATA[
+                $V{REPORT_COUNT} % 2 == 1
+            ]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<style name="StatusStyle" style="DetailStyle" hTextAlign="Center" bold="true">
+		<conditionalStyle forecolor="#15803D">
+			<conditionExpression><![CDATA[
+                $F{status_code} != null
+                && $F{status_code} >= 200
+                && $F{status_code} < 300
+            ]]></conditionExpression>
+		</conditionalStyle>
+		<conditionalStyle forecolor="#B91C1C">
+			<conditionExpression><![CDATA[
+                $F{status_code} != null
+                && $F{status_code} >= 400
+            ]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="SQL"><![CDATA[
+        CALL sp_security_audit_report()
+    ]]></query>
+	<field name="id" class="java.lang.Long"/>
+	<field name="actor_email" class="java.lang.String"/>
+	<field name="action" class="java.lang.String"/>
+	<field name="status_code" class="java.lang.Integer"/>
+	<field name="ip_address" class="java.lang.String"/>
+	<field name="target" class="java.lang.String"/>
+	<field name="details" class="java.lang.String"/>
+	<field name="created_at" class="java.time.LocalDateTime"/>
+	<variable name="SUCCESS_COUNT" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[
+            $F{status_code} != null
+            && $F{status_code} >= 200
+            && $F{status_code} < 300 ? 1 : 0
+        ]]></expression>
+		<initialValueExpression><![CDATA[
+            0
+        ]]></initialValueExpression>
+	</variable>
+	<variable name="FAILED_COUNT" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[
+            $F{status_code} != null
+            && $F{status_code} >= 400 ? 1 : 0
+        ]]></expression>
+		<initialValueExpression><![CDATA[
+            0
+        ]]></initialValueExpression>
+	</variable>
+	<title height="115" splitType="Stretch">
+		<element kind="rectangle" uuid="e1513f6a-de38-4aff-acf8-242300f27f1a" x="0" y="0" width="802" height="50" forecolor="#142D49" backcolor="#142D49" mode="Opaque"/>
+		<element kind="staticText" uuid="db33008d-0306-4cf5-9ddc-0c1d239e023b" x="15" y="4" width="770" height="26" forecolor="#FFFFFF" fontSize="21.0" bold="true">
+			<text><![CDATA[RoleBasePortal]]></text>
+		</element>
+		<element kind="staticText" uuid="b90b5622-e94b-4378-81ca-6a3a28c28aab" x="16" y="30" width="770" height="15" forecolor="#DBEAFE" fontSize="9.0">
+			<text><![CDATA[
+SECURITY & ACCESS MANAGEMENT SYSTEM
+            ]]></text>
+		</element>
+		<element kind="staticText" uuid="9cd878d3-e4e1-4b21-bb5f-4191581d6fb0" x="0" y="60" width="802" height="26" forecolor="#142D49" fontSize="20.0" bold="true">
+			<text><![CDATA[Security Audit Report]]></text>
+		</element>
+		<element kind="staticText" uuid="e0543357-2fad-448a-9b15-79f7699f3872" x="0" y="88" width="450" height="20" forecolor="#64748B" fontSize="10.0">
+			<text><![CDATA[
+Authentication and Authorization Activity
+            ]]></text>
+		</element>
+		<element kind="textField" uuid="dff74adf-ee85-470f-8caa-9a48d961b192" x="452" y="88" width="350" height="20" forecolor="#64748B" fontSize="9.0" hTextAlign="Right">
+			<expression><![CDATA[
+                "Generated: " +
+                new java.text.SimpleDateFormat(
+                    "dd MMM yyyy HH:mm"
+                ).format(new java.util.Date())
+            ]]></expression>
+		</element>
+	</title>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="staticText" uuid="48ccbb57-da2a-4dbc-95c8-1d892580ad7e" x="0" y="0" width="40" height="30" hTextAlign="Center" style="HeaderStyle">
+			<text><![CDATA[No.]]></text>
+		</element>
+		<element kind="staticText" uuid="8904afb4-d245-43df-979a-8fa0398a6725" x="40" y="0" width="200" height="30" style="HeaderStyle">
+			<text><![CDATA[ Actor Email]]></text>
+		</element>
+		<element kind="staticText" uuid="a40e40eb-6096-40d9-aa07-e08b6087a9dc" x="240" y="0" width="175" height="30" style="HeaderStyle">
+			<text><![CDATA[ Security Action]]></text>
+		</element>
+		<element kind="staticText" uuid="ced03f7b-225b-4384-b696-55cae1cd73a5" x="415" y="0" width="82" height="30" hTextAlign="Center" style="HeaderStyle">
+			<text><![CDATA[HTTP Status]]></text>
+		</element>
+		<element kind="staticText" uuid="7d73f3ad-ff38-4d9c-b618-dfd6003517b7" x="497" y="0" width="135" height="30" style="HeaderStyle">
+			<text><![CDATA[ IP Address]]></text>
+		</element>
+		<element kind="staticText" uuid="628c9244-3bbf-40f9-8180-03be69d9753e" x="632" y="0" width="170" height="30" style="HeaderStyle">
+			<text><![CDATA[ Date & Time]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="34" splitType="Prevent">
+			<element kind="textField" uuid="a1857570-c436-4e7a-9e43-884b50ed28bb" x="0" y="0" width="40" height="33" hTextAlign="Center" style="DetailStyle">
+				<expression><![CDATA[
+                    $V{REPORT_COUNT}
+                ]]></expression>
+			</element>
+			<element kind="textField" uuid="e4442137-c39a-42cb-909e-51898d265c8c" x="40" y="0" width="200" height="33" textAdjust="ScaleFont" blankWhenNull="true" style="DetailStyle">
+				<expression><![CDATA[
+                    $F{actor_email}
+                ]]></expression>
+			</element>
+			<element kind="textField" uuid="74ea8274-9fbf-4cf0-8b81-1034cb0b62e6" x="240" y="0" width="175" height="33" textAdjust="ScaleFont" blankWhenNull="true" style="DetailStyle">
+				<expression><![CDATA[
+                    $F{action}
+                ]]></expression>
+			</element>
+			<element kind="textField" uuid="1798fc02-9670-43fd-ac9f-df9c72cdb907" x="415" y="0" width="82" height="33" blankWhenNull="true" style="StatusStyle">
+				<expression><![CDATA[
+                    $F{status_code}
+                ]]></expression>
+			</element>
+			<element kind="textField" uuid="99f67d6c-442b-45b2-b86e-5018ac5d964c" x="497" y="0" width="135" height="33" textAdjust="ScaleFont" blankWhenNull="true" style="DetailStyle">
+				<expression><![CDATA[
+                    $F{ip_address}
+                ]]></expression>
+			</element>
+			<element kind="textField" uuid="acbe33bf-2586-4f6e-a75c-fc71de248081" x="632" y="0" width="170" height="33" blankWhenNull="true" style="DetailStyle">
+				<expression><![CDATA[
+                    $F{created_at} == null
+                    ? ""
+                    : $F{created_at}.format(
+                        java.time.format.DateTimeFormatter
+                        .ofPattern("dd/MM/yyyy HH:mm:ss")
+                    )
+                ]]></expression>
+			</element>
+			<element kind="line" uuid="6da6a373-7f2e-489b-966d-1c970cb419c6" x="0" y="33" width="802" height="1" forecolor="#CBD5E1"/>
+		</band>
+	</detail>
+	<pageFooter height="32" splitType="Stretch">
+		<element kind="line" uuid="96821562-206c-4e3c-805a-20ece7691250" x="0" y="0" width="802" height="1" forecolor="#CBD5E1"/>
+		<element kind="staticText" uuid="208eaf93-e2ca-4f9a-990c-324db3d09ef0" x="0" y="8" width="550" height="20" forecolor="#64748B" fontSize="8.0">
+			<text><![CDATA[
+CONFIDENTIAL - SUPERADMIN ACCESS ONLY
+            ]]></text>
+		</element>
+		<element kind="textField" uuid="141fd08a-c457-4ccc-921d-7b80d0c34c22" x="602" y="8" width="200" height="20" forecolor="#64748B" fontSize="9.0" hTextAlign="Right">
+			<expression><![CDATA[
+                "Page " + $V{PAGE_NUMBER}
+            ]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="70" splitType="Prevent">
+		<element kind="staticText" uuid="daeca9e8-1a87-4b4d-aab6-ac922f74d36d" x="0" y="8" width="802" height="20" forecolor="#142D49" fontSize="13.0" bold="true">
+			<text><![CDATA[Audit Summary]]></text>
+		</element>
+		<element kind="textField" uuid="50c61f94-d1cf-4407-8ade-5d8ff79f8c60" x="0" y="32" width="260" height="30" forecolor="#142D49" backcolor="#E2E8F0" mode="Opaque" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[
+                "Total Events: " + $V{REPORT_COUNT}
+            ]]></expression>
+		</element>
+		<element kind="textField" uuid="0054b06d-d653-4c8e-9397-634bb133181f" x="271" y="32" width="260" height="30" forecolor="#15803D" backcolor="#DCFCE7" mode="Opaque" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[
+                "Successful: " + $V{SUCCESS_COUNT}
+            ]]></expression>
+		</element>
+		<element kind="textField" uuid="8a2d7cbd-aa20-4488-956b-4408ba79ace3" x="542" y="32" width="260" height="30" forecolor="#B91C1C" backcolor="#FEE2E2" mode="Opaque" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[
+                "Failed / Blocked: " + $V{FAILED_COUNT}
+            ]]></expression>
+		</element>
+	</summary>
+</jasperReport>
